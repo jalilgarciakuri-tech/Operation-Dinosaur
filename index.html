@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Operacion: Dinousaur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            alabaster: '#F8F7F4',
+            hairline: '#E6E4DF',
+            charcoal: '#18181B',
+            stoneMuted: '#71717A',
+            botanical: {
+              DEFAULT: '#1B3B32',
+              dark: '#132A24',
+              sage: '#EDF3F0',
+              sageBorder: '#D4E2DC'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    body {
+      background-color: #F8F7F4;
+      color: #18181B;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .editorial-shadow {
+      box-shadow: 0 1px 2px rgba(24, 24, 27, 0.03), 0 4px 12px rgba(24, 24, 27, 0.02);
+    }
+    .sheet-shadow {
+      box-shadow: 0 -10px 40px rgba(24, 24, 27, 0.14);
+    }
+    .fab-shadow {
+      box-shadow: 0 10px 25px -5px rgba(27, 59, 50, 0.35);
+    }
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-sheet {
+      animation: slideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28 antialiased selection:bg-botanical selection:text-white">
+
+  <!-- STICKY MINIMALIST HEADER & SYNTHESIZED DASHBOARD -->
+  <header class="sticky top-0 z-30 bg-alabaster/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-xl mx-auto px-4 pt-3.5 pb-3 space-y-3">
+
+      <!-- Top Row: Emblem + Brand Title + Currency + Share -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Minimalist Geometric Dinosaur Line-Art Emblem -->
+          <div class="w-9 h-9 rounded-xl bg-botanical text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 4h3.5a1.5 1.5 0 0 1 1.5 1.5V8a1.5 1.5 0 0 1-1.5 1.5H16v4.5a2 2 0 0 1-2 2h-1v4h-2.5v-4H8.5v4H6v-4.5c-1.5 0-3-1-3-2.5 0-1.2 1-2 2.5-2H12V6a2 2 0 0 1 2-2h1Z"/>
+              <circle cx="17.2" cy="6.3" r="0.6" fill="currentColor" stroke="none"/>
+              <path d="M9 11l1.2-1.5L11.4 11M6.2 11l1.1-1.3L8.4 11"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-[16px] font-semibold tracking-tight text-charcoal truncate">Operacion: Dinousaur</h1>
+            <p class="text-[11px] text-stoneMuted truncate">Curated baby gear &amp; Czech search tracker</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <label for="currencySelect" class="sr-only">Currency</label>
+          <select id="currencySelect" aria-label="Select currency"
+            class="bg-white border border-hairline text-charcoal text-xs font-medium rounded-xl px-2.5 py-2 focus:outline-none focus:border-botanical cursor-pointer">
+            <option value="CZK">CZK</option>
+            <option value="EUR">EUR</option>
+            <option value="USD">USD</option>
+          </select>
+
+          <button id="openShareBtn" type="button"
+            class="bg-white hover:bg-stone-50 active:scale-95 border border-hairline text-charcoal rounded-xl px-3 py-2 text-xs font-medium flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5 text-botanical" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+            </svg>
+            <span>Share</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Single Sleek Summary Card -->
+      <div class="bg-white rounded-2xl border border-hairline px-3.5 py-2.5 editorial-shadow">
+        <div class="grid grid-cols-3 divide-x divide-hairline">
+          <div class="pr-2.5">
+            <span class="block text-[10px] uppercase tracking-wider font-medium text-stoneMuted">Ready</span>
+            <span id="metricReady" class="text-sm font-semibold text-charcoal mt-0.5 block">0 / 27</span>
+          </div>
+          <div class="px-2.5">
+            <span class="block text-[10px] uppercase tracking-wider font-medium text-stoneMuted">Estimated</span>
+            <span id="metricEstimated" class="text-sm font-semibold text-charcoal mt-0.5 block truncate">0 Kč</span>
+          </div>
+          <div class="pl-2.5">
+            <span class="block text-[10px] uppercase tracking-wider font-medium text-botanical">Purchased</span>
+            <span id="metricPurchased" class="text-sm font-semibold text-botanical mt-0.5 block truncate">0 Kč</span>
+          </div>
+        </div>
+        <!-- 3px Smooth Progress Bar -->
+        <div class="w-full h-[3px] bg-stone-100 rounded-full overflow-hidden mt-2.5">
+          <div id="metricProgressBar" class="h-full bg-botanical rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Zone Filter Pills -->
+      <div id="zoneFilterRow" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+
+      <!-- Compact Search + Status Pills -->
+      <div class="space-y-2">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-stoneMuted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search English item or Czech term..."
+            class="w-full bg-white border border-hairline rounded-xl pl-8 pr-8 py-2 text-xs text-charcoal placeholder:text-stoneMuted focus:outline-none focus:border-botanical transition" />
+          <button id="clearSearchBtn" type="button" aria-label="Clear search"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stoneMuted hover:text-charcoal p-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div id="statusFilterRow" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN ITEM LIST -->
+  <main class="max-w-xl mx-auto px-4 pt-3">
+    <div class="flex items-center justify-between mb-2 px-0.5">
+      <span id="visibleCountLabel" class="text-[11px] font-medium text-stoneMuted">27 items</span>
+      <button id="resetFiltersInlineBtn" type="button" class="hidden text-[11px] font-medium text-botanical hover:underline">
+        Reset filters
+      </button>
+    </div>
+
+    <div id="itemsContainer" class="space-y-2"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden bg-white rounded-2xl border border-hairline p-8 text-center mt-3 editorial-shadow">
+      <p class="text-sm font-semibold text-charcoal">No matching items</p>
+      <p class="text-xs text-stoneMuted mt-1 mb-4">Adjust your filters or add a new item to your list.</p>
+      <div class="flex items-center justify-center gap-2">
+        <button id="emptyResetBtn" type="button"
+          class="px-3.5 py-2 rounded-xl border border-hairline text-xs font-medium text-charcoal bg-white hover:bg-stone-50">
+          Clear filters
+        </button>
+        <button id="emptyAddBtn" type="button"
+          class="px-3.5 py-2 rounded-xl bg-botanical text-white text-xs font-medium hover:bg-botanical-dark">
+          + Add Item
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- FLOATING "+ ADD ITEM" BUTTON -->
+  <button id="fabAddBtn" type="button" aria-label="Add Item"
+    class="fixed bottom-5 right-4 z-30 bg-botanical hover:bg-botanical-dark active:scale-95 text-white text-xs font-semibold px-4 py-3.5 rounded-full fab-shadow flex items-center gap-1.5 transition">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+    </svg>
+    <span>Add Item</span>
+  </button>
+
+  <!-- SLIDE-UP DETAIL SHEET MODAL -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden bg-charcoal/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="detailSheetContent" class="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden sheet-shadow animate-sheet"></div>
+  </div>
+
+  <!-- SLIDE-UP "+ ADD ITEM" MODAL -->
+  <div id="addModal" class="fixed inset-0 z-50 hidden bg-charcoal/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden sheet-shadow animate-sheet">
+      <div class="px-5 py-4 border-b border-hairline flex items-center justify-between shrink-0">
+        <div>
+          <h2 class="text-base font-semibold text-charcoal">Add New Item</h2>
+          <p class="text-[11px] text-stoneMuted">Include the Czech search keyword for easy local lookup</p>
+        </div>
+        <button type="button" data-close-modal="addModal" class="p-2 rounded-xl text-stoneMuted hover:bg-alabaster hover:text-charcoal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="addItemForm" class="p-5 overflow-y-auto space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium text-charcoal mb-1">English Product Name *</label>
+          <input id="newTitle" type="text" required placeholder="e.g., Baby Bouncer"
+            class="w-full bg-alabaster border border-hairline rounded-xl px-3.5 py-2.5 text-sm text-charcoal focus:bg-white focus:outline-none focus:border-botanical" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-charcoal mb-1">Czech Search Term</label>
+            <input id="newCzechTerm" type="text" placeholder="e.g., dětské lehátko"
+              class="w-full bg-alabaster border border-hairline rounded-xl px-3.5 py-2.5 text-sm text-charcoal focus:bg-white focus:outline-none focus:border-botanical" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-charcoal mb-1">Zone</label>
+            <select id="newZone"
+              class="w-full bg-alabaster border border-hairline rounded-xl px-3.5 py-2.5 text-sm text-charcoal focus:bg-white focus:outline-none focus:border-botanical">
+              <option value="Nursery">Nursery</option>
+              <option value="Strolling">Strolling</option>
+              <option value="Car">Car</option>
+              <option value="Bath & Care">Bath &amp; Care</option>
+              <option value="Feeding">Feeding</option>
+              <option value="Clothing">Clothing</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Photo Upload or URL -->
+        <div class="bg-alabaster rounded-2xl p-3.5 border border-hairline space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-charcoal">Product Photo <span class="text-stoneMuted font-normal">(optional)</span></span>
+            <button id="clearNewPhotoBtn" type="button" class="hidden text-[11px] font-medium text-rose-600 hover:underline">Remove</button>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="newPhotoPreviewBox" class="w-14 h-14 rounded-xl bg-white border border-dashed border-hairline flex items-center justify-center overflow-hidden shrink-0 text-stoneMuted">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/>
+              </svg>
+            </div>
+            <div class="flex-1 space-y-2">
+              <label class="inline-flex items-center gap-1.5 bg-white border border-hairline hover:bg-stone-50 text-charcoal text-xs font-medium px-3 py-1.5 rounded-xl cursor-pointer transition">
+                <span>Upload / Camera</span>
+                <input id="newPhotoFile" type="file" accept="image/*" class="hidden" />
+              </label>
+              <input id="newPhotoUrl" type="url" placeholder="Or paste image URL..."
+                class="w-full bg-white border border-hairline rounded-xl px-2.5 py-1.5 text-xs text-charcoal focus:outline-none focus:border-botanical" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-charcoal mb-1">Usage Description</label>
+          <textarea id="newUsage" rows="2" placeholder="What it is for and why it matters..."
+            class="w-full bg-alabaster border border-hairline rounded-xl px-3.5 py-2 text-xs text-charcoal focus:bg-white focus:outline-none focus:border-botanical"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-charcoal mb-1">Best Version</label>
+          <textarea id="newBestVersion" rows="2" placeholder="Ideal model type, specs, or certification..."
+            class="w-full bg-alabaster border border-hairline rounded-xl px-3.5 py-2 text-xs text-charcoal focus:bg-white focus:outline-none focus:border-botanical"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-charcoal mb-1">Recommendations</label>
+          <textarea id="newRecommendations" rows="2" placeholder="Practical buying tips, sizing, or quantities..."
+            class="w-full bg-alabaster border border-hairline rounded-xl px-3.5 py-2 text-xs text-charcoal focus:bg-white focus:outline-none focus:border-botanical"></textarea>
+        </div>
+
+        <!-- Optional Initial Store Link & Price -->
+        <div class="bg-botanical-sage/70 border border-botanical-sageBorder rounded-2xl p-3.5 space-y-2">
+          <p class="text-xs font-semibold text-botanical">Initial Store Option <span class="font-normal opacity-75">(optional)</span></p>
+          <div class="grid grid-cols-3 gap-2">
+            <input id="newOptLabel" type="text" placeholder="Store / Model"
+              class="col-span-2 bg-white border border-hairline rounded-xl px-3 py-2 text-xs text-charcoal focus:outline-none focus:border-botanical" />
+            <input id="newOptPrice" type="number" step="any" min="0" placeholder="Price"
+              class="bg-white border border-hairline rounded-xl px-3 py-2 text-xs text-charcoal focus:outline-none focus:border-botanical" />
+          </div>
+          <input id="newOptUrl" type="url" placeholder="https://..."
+            class="w-full bg-white border border-hairline rounded-xl px-3 py-2 text-xs text-charcoal focus:outline-none focus:border-botanical" />
+        </div>
+
+        <div class="pt-1 flex items-center gap-2.5">
+          <button type="button" data-close-modal="addModal"
+            class="flex-1 py-3 rounded-xl border border-hairline text-xs font-semibold text-stoneMuted hover:bg-alabaster">
+            Cancel
+          </button>
+          <button type="submit"
+            class="flex-1 py-3 rounded-xl bg-botanical hover:bg-botanical-dark text-white text-xs font-semibold">
+            Save Item
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SHARE & BACKUP MODAL -->
+  <div id="shareModal" class="fixed inset-0 z-50 hidden bg-charcoal/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden sheet-shadow animate-sheet">
+      <div class="px-5 py-4 border-b border-hairline flex items-center justify-between shrink-0">
+        <div>
+          <h2 class="text-base font-semibold text-charcoal">Share &amp; Backup</h2>
+          <p class="text-[11px] text-stoneMuted">Copy a clean summary for your partner or export your data</p>
+        </div>
+        <button type="button" data-close-modal="shareModal" class="p-2 rounded-xl text-stoneMuted hover:bg-alabaster hover:text-charcoal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-semibold text-charcoal">Clean Summary for Partner</label>
+            <button id="copySummaryBtn" type="button"
+              class="bg-botanical hover:bg-botanical-dark active:scale-95 text-white text-xs font-medium px-3 py-1.5 rounded-lg transition">
+              Copy Summary
+            </button>
+          </div>
+          <textarea id="shareSummaryPreview" readonly rows="8"
+            class="w-full bg-alabaster border border-hairline rounded-2xl p-3 text-[11px] font-mono text-charcoal focus:outline-none"></textarea>
+        </div>
+
+        <div class="border-t border-hairline pt-3.5 space-y-2.5">
+          <p class="text-xs font-semibold text-charcoal">Data Portability</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="exportCsvBtn" type="button"
+              class="py-2.5 px-3 rounded-xl border border-hairline bg-white hover:bg-alabaster text-xs font-medium text-charcoal">
+              Export CSV
+            </button>
+            <button id="exportJsonBtn" type="button"
+              class="py-2.5 px-3 rounded-xl border border-hairline bg-white hover:bg-alabaster text-xs font-medium text-charcoal">
+              Export JSON Backup
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <label class="text-xs font-medium text-botanical hover:underline cursor-pointer">
+              <span>Import JSON Backup</span>
+              <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+
+            <button id="resetDefaultBtn" type="button"
+              class="text-xs font-medium text-rose-600 hover:underline">
+              Reset to initial catalog
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CONFIRMATION DIALOG -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-charcoal/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 sheet-shadow space-y-4">
+      <div>
+        <h3 id="confirmTitle" class="text-sm font-semibold text-charcoal">Confirm action</h3>
+        <p id="confirmMessage" class="text-xs text-stoneMuted mt-1"></p>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button id="confirmCancelBtn" type="button"
+          class="flex-1 py-2.5 rounded-xl border border-hairline text-xs font-medium text-charcoal hover:bg-alabaster">
+          Cancel
+        </button>
+        <button id="confirmOkBtn" type="button"
+          class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden bg-charcoal text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap"></div>
+
+  <script>
+    /**
+     * OPERACION: DINOUSAUR
+     * Synthesized mobile-first baby gear tracker with Czech search keywords,
+     * compressed photo storage, and candidate price/link comparator.
+     */
+
+    const STORAGE_KEY = 'operacion_dinousaur_v1';
+
+    const ZONES = ['All', 'Nursery', 'Strolling', 'Car', 'Bath & Care', 'Feeding', 'Clothing'];
+    const STATUSES = ['All', 'Pending', 'Shortlisted', 'Purchased', 'Owned'];
+    const ITEM_STATUSES = ['Pending', 'Shortlisted', 'Purchased', 'Owned'];
+
+    const STATUS_STYLES = {
+      'Pending': { dot: 'bg-amber-500', text: 'text-stoneMuted' },
+      'Shortlisted': { dot: 'bg-sky-500', text: 'text-sky-700' },
+      'Purchased': { dot: 'bg-botanical', text: 'text-botanical font-semibold' },
+      'Owned': { dot: 'bg-teal-600', text: 'text-teal-700 font-medium' }
+    };
+
+    const INITIAL_ITEMS = [
+      // 1. NURSERY
+      {
+        id: 'item-1',
+        title: 'Next-to-Me Crib',
+        czechTerm: 'přistýlková postýlka',
+        zone: 'Nursery',
+        status: 'Pending',
+        photo: '',
+        usage: 'Attaches securely alongside the parents’ bed for safe co-sleeping and effortless nighttime feedings without getting out of bed.',
+        bestVersion: 'Height-adjustable bedside crib with drop-down mesh side panel, breathable mesh walls, and firm anchor straps that also converts to a standalone crib.',
+        recommendations: 'Ensure the crib mattress sits flush with your adult mattress with zero gap in between.',
+        options: []
+      },
+      {
+        id: 'item-2',
+        title: 'Crib Mattress',
+        czechTerm: 'matrace do dětské postýlky',
+        zone: 'Nursery',
+        status: 'Pending',
+        photo: '',
+        usage: 'Provides a flat, supportive sleep surface crucial for spinal alignment and reducing SIDS risk.',
+        bestVersion: 'High-density breathable foam or coconut-fiber core mattress with high firmness rating and a removable, machine-washable cover.',
+        recommendations: 'Must fit the crib frame snugly with less than 2 cm gap on any side. Avoid soft memory foam or secondhand mattresses.',
+        options: []
+      },
+      {
+        id: 'item-3',
+        title: 'Changing Table & Pad',
+        czechTerm: 'přebalovací komoda a podložka',
+        zone: 'Nursery',
+        status: 'Pending',
+        photo: '',
+        usage: 'Dedicated ergonomic station for diaper changes, post-bath dressing, and keeping daily essentials organized within reach.',
+        bestVersion: 'Standard waist-height chest of drawers (85–95 cm) topped with a contoured, wipe-clean waterproof changing pad with raised safety edges.',
+        recommendations: 'A regular dresser with a topper lasts years longer than a dedicated changing table. Always keep supplies within one-hand reach.',
+        options: []
+      },
+      {
+        id: 'item-4',
+        title: 'Waterproof Mattress Protectors & Fitted Sheets',
+        czechTerm: 'nepromokavý chránič matrace a prostěradlo',
+        zone: 'Nursery',
+        status: 'Pending',
+        photo: '',
+        usage: 'Shields the mattress from diaper leaks or spit-up while keeping a soft, breathable cotton surface against baby’s skin.',
+        bestVersion: '2 breathable waterproof mattress protectors paired with 3–4 100% organic cotton fitted sheets with strong all-around elastic.',
+        recommendations: 'Layer sheet–protector–sheet so middle-of-the-night leaks take seconds to strip. Never use loose blankets or bumpers.',
+        options: []
+      },
+      {
+        id: 'item-5',
+        title: 'Baby Sleeping Bags',
+        czechTerm: 'dětský spací pytel',
+        zone: 'Nursery',
+        status: 'Pending',
+        photo: '',
+        usage: 'Replaces loose blankets safely, keeping baby at a steady temperature all night without kicking covers off or covering their face.',
+        bestVersion: 'Sleeveless wearable blanket with a two-way bottom-up zipper (for easy night diaper changes) in 2.5 TOG for 16–20 °C rooms, sized 0–6 months.',
+        recommendations: 'Buy 2 bags for overnight backup. Never size up—neck and armholes must fit snugly so baby cannot slip inside.',
+        options: []
+      },
+      {
+        id: 'item-6',
+        title: 'Baby Monitor & Night Light',
+        czechTerm: 'dětská chůvička a noční světlo',
+        zone: 'Nursery',
+        status: 'Pending',
+        photo: '',
+        usage: 'Lets you monitor sleep and room temperature from another room, paired with dim warm lighting for nighttime diaper checks.',
+        bestVersion: 'Non-Wi-Fi dedicated parent unit monitor with infrared night vision and room thermometer, plus a warm amber touch-dimmable night light.',
+        recommendations: 'Mount the camera well out of crib reach and keep all power cords tucked safely away.',
+        options: []
+      },
+      {
+        id: 'item-7',
+        title: 'Diaper Pail',
+        czechTerm: 'koš na pleny',
+        zone: 'Nursery',
+        status: 'Pending',
+        photo: '',
+        usage: 'Seals soiled diapers inside the nursery to prevent odors between trash runs.',
+        bestVersion: 'Odor-locking diaper pail compatible with standard trash bags rather than proprietary refill cassettes.',
+        recommendations: 'Using standard garbage bags saves substantial recurring cost over the first two years.',
+        options: []
+      },
+
+      // 2. STROLLING
+      {
+        id: 'item-8',
+        title: '2-in-1 Stroller',
+        czechTerm: 'kombinovaný kočárek dvojkombinace',
+        zone: 'Strolling',
+        status: 'Pending',
+        photo: '',
+        usage: 'Daily outdoor transport; includes a flat carrycot (bassinet) for months 0–6 and switches to a reversible toddler seat afterward.',
+        bestVersion: '2-in-1 travel system with ventilated flat bassinet, solid all-terrain suspension, extendable UPF 50+ canopy, and compact one-hand fold.',
+        recommendations: 'Measure your car trunk dimensions before ordering to verify the folded chassis fits easily without removing wheels.',
+        options: []
+      },
+      {
+        id: 'item-9',
+        title: 'Stroller Weather Accessories',
+        czechTerm: 'pláštěnka a moskytiéra na kočárek',
+        zone: 'Strolling',
+        status: 'Pending',
+        photo: '',
+        usage: 'Protects baby from rain, wind, insects, and cold temperatures during outdoor walks.',
+        bestVersion: 'Tailored rain cover, fine-mesh mosquito net, and a fleece/down stroller footmuff (fusak) for winter walks.',
+        recommendations: 'Check what accessories already come bundled inside your stroller box before purchasing separately.',
+        options: []
+      },
+      {
+        id: 'item-10',
+        title: 'Ergonomic Baby Carrier',
+        czechTerm: 'ergonomické nosítko pro miminko',
+        zone: 'Strolling',
+        status: 'Pending',
+        photo: '',
+        usage: 'Keeps baby calm and close on short errands, stairs, travel, or around the house while leaving both hands free.',
+        bestVersion: 'Adjustable newborn-ready ergonomic carrier (from 3.5 kg) supporting a natural "M" hip position and padded neck support.',
+        recommendations: 'Avoid narrow-base carriers where baby’s legs hang straight down.',
+        options: []
+      },
+      {
+        id: 'item-11',
+        title: 'Diaper Backpack',
+        czechTerm: 'přebalovací batoh na kočárek',
+        zone: 'Strolling',
+        status: 'Pending',
+        photo: '',
+        usage: 'Organizes diapers, spare outfits, wipes, and bottles on outings while attaching cleanly to the stroller handlebar.',
+        bestVersion: 'Water-resistant unisex backpack with wide-opening main compartment, insulated bottle pockets, stroller straps, and foldable changing mat.',
+        recommendations: 'A backpack distributes weight evenly and is far easier to carry alongside a baby than a shoulder tote.',
+        options: []
+      },
+
+      // 3. CAR
+      {
+        id: 'item-12',
+        title: 'Infant Car Seat i-Size',
+        czechTerm: 'dětská autosedačka vajíčko i-Size',
+        zone: 'Car',
+        status: 'Pending',
+        photo: '',
+        usage: 'Mandatory rear-facing safety seat required from your very first drive home from the hospital.',
+        bestVersion: 'UN R129 (i-Size) certified rear-facing infant carrier with strong ADAC crash-test ratings, newborn insert, and side-impact protection.',
+        recommendations: 'Never buy a used car seat of unknown crash history. Verify compatibility with your stroller adapters if needed.',
+        options: []
+      },
+      {
+        id: 'item-13',
+        title: 'Isofix Base',
+        czechTerm: 'isofix základna do auta',
+        zone: 'Car',
+        status: 'Pending',
+        photo: '',
+        usage: 'Anchors directly to your vehicle’s Isofix points so the infant car seat clicks in and out in one second.',
+        bestVersion: 'Isofix base with load leg, visual green/red installation indicators, and modular compatibility with the next-stage toddler seat.',
+        recommendations: 'Eliminates belt-routing installation mistakes and saves your back during daily car transfers.',
+        options: []
+      },
+      {
+        id: 'item-14',
+        title: 'Backseat Baby Mirror',
+        czechTerm: 'zpětné zrcátko na sledování dítěte v autě',
+        zone: 'Car',
+        status: 'Pending',
+        photo: '',
+        usage: 'Allows the driver to check on a rear-facing baby safely via the car’s rearview mirror.',
+        bestVersion: 'Wide-angle shatterproof acrylic convex mirror with dual cross-straps that lock tightly around the rear headrest.',
+        recommendations: 'Ensure straps are tightened firmly so the mirror cannot detach under sudden braking.',
+        options: []
+      },
+      {
+        id: 'item-15',
+        title: 'Car Window Sunshades',
+        czechTerm: 'sluneční clony do auta pro děti',
+        zone: 'Car',
+        status: 'Pending',
+        photo: '',
+        usage: 'Blocks harsh direct sunlight and reduces heat buildup in the rear passenger area.',
+        bestVersion: 'Static-cling UV-blocking mesh shades or custom-fit window socks that still allow rolling the window down.',
+        recommendations: 'Avoid heavy suction-cup plastic shades that pop off easily.',
+        options: []
+      },
+
+      // 4. BATH & CARE
+      {
+        id: 'item-16',
+        title: 'Baby Bathtub',
+        czechTerm: 'dětská vanička',
+        zone: 'Bath & Care',
+        status: 'Pending',
+        photo: '',
+        usage: 'Provides a safe, water-efficient bathing space sized specifically for newborns.',
+        bestVersion: 'Foldable ergonomic baby tub with a quick-drain plug, heat-sensitive stopper, and optional elevated stand.',
+        recommendations: 'An elevated stand spares your lower back during the first months; foldable tubs store flat behind a door.',
+        options: []
+      },
+      {
+        id: 'item-17',
+        title: 'Hooded Baby Towels & Washcloths',
+        czechTerm: 'dětská osuška s kapucí',
+        zone: 'Bath & Care',
+        status: 'Pending',
+        photo: '',
+        usage: 'Wraps baby immediately after bath time to retain body warmth and dry delicate skin gently.',
+        bestVersion: '2–3 oversized hooded towels (80×80 cm or 100×100 cm) in 100% cotton terry or bamboo blend plus soft washcloths.',
+        recommendations: 'Always lay an open towel ready beside the tub before lifting baby out of the water.',
+        options: []
+      },
+      {
+        id: 'item-18',
+        title: 'Baby Grooming Kit',
+        czechTerm: 'sada péče o miminko nůžky teploměr',
+        zone: 'Bath & Care',
+        status: 'Pending',
+        photo: '',
+        usage: 'Trims fast-growing newborn nails to prevent facial scratches and checks bath water temperature.',
+        bestVersion: 'Electric rotary baby nail file (or rounded-tip baby scissors), soft natural-bristle hairbrush, and digital bath thermometer.',
+        recommendations: 'An electric nail buffer removes any fear of nicking tiny fingers in the early weeks.',
+        options: []
+      },
+      {
+        id: 'item-19',
+        title: 'Newborn Diapers, Wipes & Barrier Cream',
+        czechTerm: 'jednorázové pleny velikost 1 a vlhčené ubrousky',
+        zone: 'Bath & Care',
+        status: 'Pending',
+        photo: '',
+        usage: 'Daily diapering essentials from day one (expect 8 to 10 diaper changes every 24 hours).',
+        bestVersion: '2 packs of Size 1 newborn diapers (2–5 kg) with umbilical cord cutout, 99% water fragrance-free wipes, and zinc-oxide barrier paste.',
+        recommendations: 'Do not over-stock Size 1 diapers; many babies size up to Size 2 within 3–4 weeks.',
+        options: []
+      },
+      {
+        id: 'item-20',
+        title: 'Fragrance-Free Baby Wash',
+        czechTerm: 'dětský mycí gel bez parfemace',
+        zone: 'Bath & Care',
+        status: 'Pending',
+        photo: '',
+        usage: 'Cleans skin folds and diaper area gently without stripping a newborn’s natural skin barrier.',
+        bestVersion: 'Soap-free syndet wash, pH-neutral, hypoallergenic, completely fragrance-free, in a one-hand pump dispenser.',
+        recommendations: 'Plain warm water is sufficient for most of the body during the first few weeks.',
+        options: []
+      },
+      {
+        id: 'item-21',
+        title: 'Baby First Aid Kit',
+        czechTerm: 'nosní odsávačka a digitální teploměr pro miminko',
+        zone: 'Bath & Care',
+        status: 'Pending',
+        photo: '',
+        usage: 'Handles fever checks, nasal congestion, and umbilical cord stump care at home.',
+        bestVersion: 'Flexible-tip digital thermometer, sterile single-dose saline ampoules, gentle nasal aspirator, sterile gauze pads, and newborn-safe antiseptic.',
+        recommendations: 'Keep everything together in a dedicated pouch and ask your pediatrician which infant fever reducer to keep on hand.',
+        options: []
+      },
+
+      // 5. FEEDING
+      {
+        id: 'item-22',
+        title: 'Cotton Muslin Cloths',
+        czechTerm: 'bavlněné látkové pleny mušelínové',
+        zone: 'Feeding',
+        status: 'Pending',
+        photo: '',
+        usage: 'Everyday multi-purpose cloths for burping, wiping spit-up, nursing cover, or lining changing surfaces.',
+        bestVersion: 'Pack of 6–8 large 100% cotton or bamboo-cotton muslin squares (70×70 cm or larger).',
+        recommendations: 'They soften with every wash—keep a few in the nursery, living room, and diaper bag.',
+        options: []
+      },
+      {
+        id: 'item-23',
+        title: 'Breastfeeding Pillow & Nursing Care',
+        czechTerm: 'kojicí polštář a lanolin',
+        zone: 'Feeding',
+        status: 'Pending',
+        photo: '',
+        usage: 'Supports baby at the proper height during feeds to prevent arm/neck strain and soothes sore skin early on.',
+        bestVersion: 'Firm C-shaped nursing pillow with removable washable cover, absorbent nursing pads, and 100% pure lanolin nipple balm.',
+        recommendations: 'Wait until after birth to buy an electric breast pump so you know your exact feeding needs.',
+        options: []
+      },
+      {
+        id: 'item-24',
+        title: 'Anti-Colic Baby Bottles',
+        czechTerm: 'antikoliková kojenecká láhev 0m+',
+        zone: 'Feeding',
+        status: 'Pending',
+        photo: '',
+        usage: 'Used for expressed breast milk, combo feeding, or formula feeds while minimizing air intake.',
+        bestVersion: '2–4 borosilicate glass or BPA-free bottles with internal anti-colic vent system, slow-flow newborn nipples (0m+), and silicone bottle brush.',
+        recommendations: 'Start with a small set of 2–3 bottles before buying in bulk in case baby prefers a specific nipple shape.',
+        options: []
+      },
+
+      // 6. CLOTHING
+      {
+        id: 'item-25',
+        title: 'Cotton Wrap Bodysuits',
+        czechTerm: 'dětské zavinovací body bavlna',
+        zone: 'Clothing',
+        status: 'Pending',
+        photo: '',
+        usage: 'Base-layer undershirt that snaps over the diaper and keeps baby’s core warm without riding up.',
+        bestVersion: '6–8 kimono-style side-snap wrap bodysuits in 100% organic cotton so you never have to pull fabric over a newborn’s head.',
+        recommendations: 'Split between size 56 cm (0–1m) and size 62 cm (1–3m) since newborns outgrow size 56 quickly.',
+        options: []
+      },
+      {
+        id: 'item-26',
+        title: 'Two-Way Zip Footed Pajamas',
+        czechTerm: 'dětský overal na spaní na zip',
+        zone: 'Clothing',
+        status: 'Pending',
+        photo: '',
+        usage: 'Primary day-and-night one-piece outfit offering full coverage and effortless diaper access.',
+        bestVersion: '6–8 cotton footed sleepers with two-way zippers (zipping up from the ankle) and fold-over scratch mittens.',
+        recommendations: 'Two-way zippers save huge time over snaps during 3 a.m. diaper changes.',
+        options: []
+      },
+      {
+        id: 'item-27',
+        title: 'Newborn Hats, Socks & Sensitive Detergent',
+        czechTerm: 'kojenecká čepička ponožky a prací gel sensitive',
+        zone: 'Clothing',
+        status: 'Pending',
+        photo: '',
+        usage: 'Regulates head and foot warmth outdoors and pre-washes all textiles safely before baby’s arrival.',
+        bestVersion: '2–3 soft seamless cotton beanies, 4 pairs of stay-on socks, 2–3 outer cardigans/sweaters, and fragrance-free hypoallergenic liquid detergent.',
+        recommendations: 'Wash all newborn clothes, sheets, and muslins without fabric softener around week 34–35.',
+        options: []
+      }
+    ];
+
+    // App State
+    let state = {
+      currency: 'CZK',
+      items: [],
+      filters: {
+        search: '',
+        zone: 'All',
+        status: 'All'
+      },
+      activeDetailId: null,
+      isEditingDetail: false,
+      newItemPhotoData: ''
+    };
+
+    let pendingConfirmCallback = null;
+
+    // --- STORAGE & FORMATTING ---
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.currency = parsed.currency || 'CZK';
+          state.items = Array.isArray(parsed.items) && parsed.items.length > 0
+            ? parsed.items
+            : JSON.parse(JSON.stringify(INITIAL_ITEMS));
+        } else {
+          state.items = JSON.parse(JSON.stringify(INITIAL_ITEMS));
+          saveState();
+        }
+      } catch (e) {
+        console.error('Storage read error:', e);
+        state.items = JSON.parse(JSON.stringify(INITIAL_ITEMS));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          currency: state.currency,
+          items: state.items
+        }));
+        return true;
+      } catch (e) {
+        showToast('Storage full — try a smaller photo or URL');
+        return false;
+      }
+    }
+
+    function formatMoney(amount) {
+      const num = Number(amount) || 0;
+      const cur = state.currency;
+      try {
+        if (cur === 'CZK') {
+          return new Intl.NumberFormat('cs-CZ', {
+            style: 'currency',
+            currency: 'CZK',
+            maximumFractionDigits: 0
+          }).format(num);
+        }
+        return new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: cur,
+          maximumFractionDigits: num % 1 === 0 ? 0 : 2
+        }).format(num);
+      } catch (e) {
+        return `${num.toLocaleString()} ${cur}`;
+      }
+    }
+
+    function getActiveOption(item) {
+      if (!item.options || item.options.length === 0) return null;
+      const chosen = item.options.find(opt => opt.chosen);
+      if (chosen) return chosen;
+
+      const withPrice = item.options.filter(opt => opt.price !== null && opt.price !== '' && !isNaN(Number(opt.price)));
+      if (withPrice.length > 0) {
+        return withPrice.reduce((min, cur) => Number(cur.price) < Number(min.price) ? cur : min);
+      }
+      return item.options[0];
+    }
+
+    function getActivePrice(item) {
+      const opt = getActiveOption(item);
+      if (!opt || opt.price === null || opt.price === '' || isNaN(Number(opt.price))) return 0;
+      return Number(opt.price);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function normalizeUrl(url) {
+      const trimmed = (url || '').trim();
+      if (!trimmed) return '';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return 'https://' + trimmed;
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      temp.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Could not copy to clipboard');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+
+    function openConfirm(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      pendingConfirmCallback = onConfirm;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    // Compress uploaded image via HTML5 Canvas (max 480px, JPEG 0.78)
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) {
+          reject(new Error('Invalid image file'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const MAX_DIM = 480;
+            let width = img.width;
+            let height = img.height;
+
+            if (width > MAX_DIM || height > MAX_DIM) {
+              if (width > height) {
+                height = Math.round((height * MAX_DIM) / width);
+                width = MAX_DIM;
+              } else {
+                width = Math.round((width * MAX_DIM) / height);
+                height = MAX_DIM;
+              }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            try {
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+              resolve(dataUrl);
+            } catch (err) {
+              reject(err);
+            }
+          };
+          img.onerror = () => reject(new Error('Failed to load image'));
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => reject(new Error('Failed to read file'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // --- METRICS & FILTERING ---
+
+    function updateMetrics() {
+      const total = state.items.length;
+      const readyCount = state.items.filter(i => i.status === 'Purchased' || i.status === 'Owned').length;
+      const pct = total > 0 ? Math.round((readyCount / total) * 100) : 0;
+
+      let estimatedSum = 0;
+      let purchasedSum = 0;
+
+      state.items.forEach(item => {
+        const price = getActivePrice(item);
+        estimatedSum += price;
+        if (item.status === 'Purchased') {
+          purchasedSum += price;
+        }
+      });
+
+      document.getElementById('metricReady').textContent = `${readyCount} / ${total}`;
+      document.getElementById('metricEstimated').textContent = formatMoney(estimatedSum);
+      document.getElementById('metricPurchased').textContent = formatMoney(purchasedSum);
+      document.getElementById('metricProgressBar').style.width = `${pct}%`;
+    }
+
+    function getFilteredItems() {
+      const q = state.filters.search.trim().toLowerCase();
+      return state.items.filter(item => {
+        if (state.filters.zone !== 'All' && item.zone !== state.filters.zone) return false;
+        if (state.filters.status !== 'All' && item.status !== state.filters.status) return false;
+
+        if (q) {
+          const haystack = [
+            item.title,
+            item.czechTerm,
+            item.zone,
+            item.usage,
+            item.bestVersion,
+            item.recommendations,
+            ...(item.options || []).map(o => o.label)
+          ].join(' ').toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    // --- RENDERING ---
+
+    function renderFilterPills() {
+      const zoneRow = document.getElementById('zoneFilterRow');
+      zoneRow.innerHTML = ZONES.map(zone => {
+        const active = state.filters.zone === zone;
+        return `
+          <button type="button" data-zone-pill="${escapeHtml(zone)}"
+            class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition border ${
+              active
+                ? 'bg-botanical text-white border-botanical'
+                : 'bg-white text-charcoal border-hairline hover:border-stone-300'
+            }">
+            ${escapeHtml(zone)}
+          </button>
+        `;
+      }).join('');
+
+      const statusRow = document.getElementById('statusFilterRow');
+      statusRow.innerHTML = STATUSES.map(status => {
+        const active = state.filters.status === status;
+        return `
+          <button type="button" data-status-pill="${escapeHtml(status)}"
+            class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium transition border ${
+              active
+                ? 'bg-botanical-sage text-botanical border-botanical-sageBorder font-semibold'
+                : 'bg-transparent text-stoneMuted border-transparent hover:bg-white'
+            }">
+            ${escapeHtml(status)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderItems() {
+      updateMetrics();
+      renderFilterPills();
+
+      const filtered = getFilteredItems();
+      const container = document.getElementById('itemsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const countLabel = document.getElementById('visibleCountLabel');
+      const resetInlineBtn = document.getElementById('resetFiltersInlineBtn');
+
+      const hasFilters = state.filters.zone !== 'All' || state.filters.status !== 'All' || state.filters.search.trim() !== '';
+      resetInlineBtn.classList.toggle('hidden', !hasFilters);
+
+      countLabel.textContent = filtered.length === 1 ? '1 item' : `${filtered.length} items`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      container.innerHTML = filtered.map(item => {
+        const stStyle = STATUS_STYLES[item.status] || STATUS_STYLES['Pending'];
+        const activeOpt = getActiveOption(item);
+        const activePrice = getActivePrice(item);
+        const optionsCount = (item.options || []).length;
+        const hasPhoto = Boolean(item.photo && item.photo.trim());
+
+        return `
+          <article data-open-detail="${escapeHtml(item.id)}"
+            class="bg-white rounded-2xl border border-hairline hover:border-stone-300 p-3 editorial-shadow flex items-center gap-3 cursor-pointer active:scale-[0.995] transition">
+            
+            <!-- Left: 48x48px Photo Slot -->
+            <div class="w-12 h-12 rounded-xl shrink-0 overflow-hidden flex items-center justify-center ${
+              hasPhoto
+                ? 'bg-alabaster border border-hairline'
+                : 'bg-[#F3F2EE] border border-dashed border-stone-300 text-stoneMuted'
+            }">
+              ${hasPhoto ? `
+                <img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.title)}"
+                  onerror="this.parentElement.innerHTML='<svg class=\\'w-4 h-4 text-stoneMuted\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'1.75\\' viewBox=\\'0 0 24 24\\'><path stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\' d=\\'M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z\\'/><path stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\' d=\\'M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z\\'/></svg>'"
+                  class="w-full h-full object-cover" />
+              ` : `
+                <svg class="w-4 h-4 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/>
+                </svg>
+              `}
+            </div>
+
+            <!-- Center: Title + (Czech Search Term) + 1-Tap Copy + Status/Options -->
+            <div class="min-w-0 flex-1">
+              <div class="leading-snug">
+                <span class="text-[13.5px] font-semibold text-charcoal">${escapeHtml(item.title)}</span>
+                ${item.czechTerm ? `
+                  <span class="text-[12px] font-normal text-stoneMuted ml-1">(${escapeHtml(item.czechTerm)})</span>
+                  <button type="button" data-copy-czech="${escapeHtml(item.czechTerm)}" title="Copy Czech search term"
+                    aria-label="Copy Czech search term"
+                    class="inline-flex items-center justify-center align-middle ml-1 p-1 rounded-md text-stoneMuted hover:text-botanical hover:bg-botanical-sage transition">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                    </svg>
+                  </button>
+                ` : ''}
+              </div>
+
+              <!-- Line 2: Status Dot + Label + Option Count -->
+              <div class="flex items-center gap-2 mt-1 text-[11px]">
+                <span class="inline-flex items-center gap-1.5 ${stStyle.text}">
+                  <span class="w-1.5 h-1.5 rounded-full ${stStyle.dot}"></span>
+                  ${escapeHtml(item.status)}
+                </span>
+                ${optionsCount > 0 ? `
+                  <span class="text-stone-300">•</span>
+                  <span class="text-stoneMuted">
+                    ${optionsCount === 1 ? '1 option' : `${optionsCount} options`}${activeOpt && activeOpt.chosen ? ' ★' : ''}
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Right: Active Price + Subtle Right Chevron -->
+            <div class="flex items-center gap-1.5 shrink-0 pl-1">
+              <span class="text-[13px] font-semibold ${activePrice > 0 ? 'text-charcoal' : 'text-stone-300'}">
+                ${activePrice > 0 ? formatMoney(activePrice) : '—'}
+              </span>
+              <svg class="w-4 h-4 text-stone-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
+              </svg>
+            </div>
+
+          </article>
+        `;
+      }).join('');
+    }
+
+    // --- SLIDE-UP DETAIL SHEET ---
+
+    function openDetailSheet(itemId, preserveEdit = false) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      state.activeDetailId = itemId;
+      if (!preserveEdit) {
+        state.isEditingDetail = false;
+      }
+
+      renderDetailSheet();
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function closeDetailSheet() {
+      state.activeDetailId = null;
+      state.isEditingDetail = false;
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    function renderDetailSheet() {
+      const item = state.items.find(i => i.id === state.activeDetailId);
+      if (!item) return;
+
+      const sheet = document.getElementById('detailSheetContent');
+      const options = item.options || [];
+      const hasPhoto = Boolean(item.photo && item.photo.trim());
+
+      sheet.innerHTML = `
+        <!-- Sheet Header -->
+        <div class="px-5 py-4 border-b border-hairline flex items-start justify-between gap-3 shrink-0">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="inline-block text-[10px] font-semibold uppercase tracking-wider text-botanical bg-botanical-sage px-2 py-0.5 rounded-md">
+                ${escapeHtml(item.zone)}
+              </span>
+            </div>
+            <h2 class="text-base font-semibold text-charcoal leading-snug">
+              ${escapeHtml(item.title)}
+              ${item.czechTerm ? `
+                <span class="text-xs font-normal text-stoneMuted">(${escapeHtml(item.czechTerm)})</span>
+                <button type="button" data-copy-czech="${escapeHtml(item.czechTerm)}" title="Copy Czech search term"
+                  class="inline-flex items-center align-middle ml-1 p-1 rounded-md text-stoneMuted hover:text-botanical hover:bg-botanical-sage transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                  </svg>
+                </button>
+              ` : ''}
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" id="toggleEditDetailBtn"
+              class="px-2.5 py-1.5 rounded-xl text-xs font-medium border transition ${
+                state.isEditingDetail
+                  ? 'bg-botanical text-white border-botanical'
+                  : 'bg-white text-charcoal border-hairline hover:bg-alabaster'
+              }">
+              ${state.isEditingDetail ? 'Done' : 'Edit'}
+            </button>
+            <button type="button" id="closeDetailBtn" aria-label="Close"
+              class="p-2 rounded-xl text-stoneMuted hover:bg-alabaster hover:text-charcoal">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrollable Sheet Body -->
+        <div class="p-5 overflow-y-auto space-y-5">
+
+          <!-- Edit Metadata & Guide Mode -->
+          ${state.isEditingDetail ? `
+            <div class="bg-alabaster rounded-2xl p-4 border border-hairline space-y-3">
+              <p class="text-xs font-semibold text-charcoal">Edit Item Details</p>
+              <div>
+                <label class="block text-[11px] font-medium text-stoneMuted mb-1">English Product Name</label>
+                <input id="editTitleInput" type="text" value="${escapeHtml(item.title)}"
+                  class="w-full bg-white border border-hairline rounded-xl px-3 py-2 text-xs text-charcoal focus:outline-none focus:border-botanical" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-medium text-stoneMuted mb-1">Czech Search Term</label>
+                  <input id="editCzechInput" type="text" value="${escapeHtml(item.czechTerm)}"
+                    class="w-full bg-white border border-hairline rounded-xl px-3 py-2 text-xs text-charcoal focus:outline-none focus:border-botanical" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-stoneMuted mb-1">Zone</label>
+                  <select id="editZoneSelect"
+                    class="w-full bg-white border border-hairline rounded-xl px-3 py-2 text-xs text-charcoal focus:outline-none focus:border-botanical">
+                    ${ZONES.filter(z => z !== 'All').map(z => `
+                      <option value="${escapeHtml(z)}" ${item.zone === z ? 'selected' : ''}>${escapeHtml(z)}</option>
+                    `).join('')}
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-stoneMuted mb-1">Usage</label>
+                <textarea id="editUsageInput" rows="2"
+                  class="w-full bg-white border border-hairline rounded-xl p-2.5 text-xs text-charcoal focus:outline-none focus:border-botanical">${escapeHtml(item.usage)}</textarea>
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-stoneMuted mb-1">Best Version</label>
+                <textarea id="editBestVersionInput" rows="2"
+                  class="w-full bg-white border border-hairline rounded-xl p-2.5 text-xs text-charcoal focus:outline-none focus:border-botanical">${escapeHtml(item.bestVersion)}</textarea>
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-stoneMuted mb-1">Recommendations</label>
+                <textarea id="editRecommendationsInput" rows="2"
+                  class="w-full bg-white border border-hairline rounded-xl p-2.5 text-xs text-charcoal focus:outline-none focus:border-botanical">${escapeHtml(item.recommendations)}</textarea>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <button type="button" id="deleteDetailItemBtn" class="text-xs font-medium text-rose-600 hover:underline">
+                  Delete item
+                </button>
+                <button type="button" id="saveEditDetailBtn"
+                  class="bg-botanical text-white text-xs font-medium px-4 py-2 rounded-xl hover:bg-botanical-dark">
+                  Save Changes
+                </button>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- 4 Tactile Segmented Status Buttons -->
+          <div>
+            <span class="block text-[11px] font-medium uppercase tracking-wider text-stoneMuted mb-2">Status</span>
+            <div class="grid grid-cols-4 gap-1 bg-alabaster p-1 rounded-xl border border-hairline">
+              ${ITEM_STATUSES.map(st => {
+                const active = item.status === st;
+                return `
+                  <button type="button" data-set-detail-status="${escapeHtml(st)}"
+                    class="py-2 px-1 rounded-lg text-[11px] font-medium transition text-center ${
+                      active
+                        ? 'bg-botanical text-white shadow-xs'
+                        : 'text-stoneMuted hover:text-charcoal'
+                    }">
+                    ${escapeHtml(st)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Dedicated Product Photo Section -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-medium uppercase tracking-wider text-stoneMuted">Product Photo</span>
+              ${hasPhoto ? `
+                <button type="button" id="removeDetailPhotoBtn" class="text-[11px] font-medium text-rose-600 hover:underline">
+                  Remove
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="bg-alabaster rounded-2xl border border-hairline overflow-hidden">
+              ${hasPhoto ? `
+                <div class="h-36 w-full bg-white flex items-center justify-center border-b border-hairline">
+                  <img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.title)}"
+                    class="h-full w-full object-contain" />
+                </div>
+              ` : `
+                <div class="h-28 w-full flex flex-col items-center justify-center text-stoneMuted border-b border-hairline border-dashed">
+                  <svg class="w-6 h-6 mb-1 opacity-60" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/>
+                  </svg>
+                  <span class="text-[11px]">Add a reference photo of your top pick</span>
+                </div>
+              `}
+
+              <div class="p-2.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <label class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-stone-50 border border-hairline text-charcoal text-xs font-medium px-3 py-2 rounded-xl cursor-pointer shrink-0 transition">
+                  <svg class="w-3.5 h-3.5 text-botanical" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+                  </svg>
+                  <span>Upload / Camera</span>
+                  <input id="detailPhotoFileInput" type="file" accept="image/*" class="hidden" />
+                </label>
+
+                <form id="detailPhotoUrlForm" class="flex-1 flex items-center gap-1.5">
+                  <input id="detailPhotoUrlInput" type="text" placeholder="Paste Image URL..."
+                    class="flex-1 min-w-0 bg-white border border-hairline rounded-xl px-2.5 py-2 text-xs text-charcoal focus:outline-none focus:border-botanical" />
+                  <button type="submit"
+                    class="bg-white hover:bg-stone-50 border border-hairline text-charcoal text-xs font-medium px-3 py-2 rounded-xl shrink-0">
+                    Apply
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean 3-Block Synthesized Buying Guide -->
+          ${!state.isEditingDetail ? `
+            <div class="space-y-2">
+              <span class="block text-[11px] font-medium uppercase tracking-wider text-stoneMuted">Buying Guide</span>
+
+              <div class="rounded-2xl border border-hairline bg-white p-3.5 space-y-3">
+                <div>
+                  <h4 class="text-[11px] font-semibold uppercase tracking-wider text-stoneMuted mb-1">Usage</h4>
+                  <p class="text-xs text-charcoal leading-relaxed">${escapeHtml(item.usage) || '—'}</p>
+                </div>
+
+                <div class="border-t border-hairline pt-2.5">
+                  <h4 class="text-[11px] font-semibold uppercase tracking-wider text-botanical mb-1">Best Version</h4>
+                  <p class="text-xs text-charcoal leading-relaxed">${escapeHtml(item.bestVersion) || '—'}</p>
+                </div>
+
+                <div class="border-t border-hairline pt-2.5">
+                  <h4 class="text-[11px] font-semibold uppercase tracking-wider text-stoneMuted mb-1">Recommendations</h4>
+                  <p class="text-xs text-charcoal leading-relaxed">${escapeHtml(item.recommendations) || '—'}</p>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Candidate Options & Links Comparator -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-medium uppercase tracking-wider text-stoneMuted">
+                Store Options &amp; Links (${options.length})
+              </span>
+              ${options.length > 0 ? `<span class="text-[11px] text-stoneMuted">Tap ★ to select winner</span>` : ''}
+            </div>
+
+            ${options.length > 0 ? `
+              <div class="space-y-2">
+                ${options.map(opt => {
+                  const safeUrl = normalizeUrl(opt.url);
+                  const hasPrice = opt.price !== null && opt.price !== '' && !isNaN(Number(opt.price));
+                  return `
+                    <div class="rounded-xl p-2.5 border ${opt.chosen ? 'border-botanical bg-botanical-sage/50' : 'border-hairline bg-white'} flex items-center justify-between gap-2.5">
+                      <button type="button" data-star-option="${escapeHtml(opt.id)}" aria-label="Star option"
+                        class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition ${
+                          opt.chosen ? 'bg-botanical text-white' : 'bg-alabaster text-stoneMuted hover:text-botanical'
+                        }">
+                        <svg class="w-4 h-4" fill="${opt.chosen ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/>
+                        </svg>
+                      </button>
+
+                      <div class="min-w-0 flex-1">
+                        <p class="text-xs font-semibold text-charcoal truncate">${escapeHtml(opt.label || 'Saved Option')}</p>
+                        ${safeUrl ? `
+                          <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1 text-[11px] text-botanical hover:underline max-w-full truncate mt-0.5">
+                            <span class="truncate">${escapeHtml(opt.url)}</span>
+                            <span aria-hidden="true">↗</span>
+                          </a>
+                        ` : `<span class="text-[11px] text-stoneMuted">No link added</span>`}
+                      </div>
+
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="text-xs font-semibold text-charcoal">
+                          ${hasPrice ? formatMoney(opt.price) : '—'}
+                        </span>
+                        <button type="button" data-remove-option="${escapeHtml(opt.id)}" aria-label="Remove option"
+                          class="p-1.5 text-stoneMuted hover:text-rose-600 rounded-lg">
+                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+
+            <!-- Inline Compact Form to Add New Option -->
+            <form id="detailAddOptionForm" class="bg-alabaster rounded-2xl p-3 border border-hairline space-y-2">
+              <div class="grid grid-cols-3 gap-2">
+                <input name="label" type="text" placeholder="Store / Model"
+                  class="col-span-2 bg-white border border-hairline rounded-xl px-2.5 py-2 text-xs text-charcoal focus:outline-none focus:border-botanical" />
+                <input name="price" type="number" step="any" min="0" placeholder="Price"
+                  class="bg-white border border-hairline rounded-xl px-2.5 py-2 text-xs text-charcoal focus:outline-none focus:border-botanical" />
+              </div>
+              <div class="flex items-center gap-2">
+                <input name="url" type="text" placeholder="Store URL (https://...)"
+                  class="flex-1 bg-white border border-hairline rounded-xl px-2.5 py-2 text-xs text-charcoal focus:outline-none focus:border-botanical" />
+                <button type="submit"
+                  class="bg-botanical hover:bg-botanical-dark active:scale-95 text-white text-xs font-medium px-3.5 py-2 rounded-xl shrink-0 transition">
+                  Add
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      `;
+    }
+
+    // --- SHARE & EXPORT ---
+
+    function buildShareSummaryText() {
+      const total = state.items.length;
+      const ready = state.items.filter(i => i.status === 'Purchased' || i.status === 'Owned').length;
+      let estTotal = 0;
+      let boughtTotal = 0;
+
+      state.items.forEach(i => {
+        const p = getActivePrice(i);
+        estTotal += p;
+        if (i.status === 'Purchased') boughtTotal += p;
+      });
+
+      const lines = [
+        'OPERACION: DINOUSAUR — BABY GEAR SUMMARY',
+        `Ready: ${ready}/${total} | Estimated: ${formatMoney(estTotal)} | Purchased: ${formatMoney(boughtTotal)}`,
+        '----------------------------------------'
+      ];
+
+      ZONES.filter(z => z !== 'All').forEach(zone => {
+        const zItems = state.items.filter(i => i.zone === zone);
+        if (zItems.length === 0) return;
+        lines.push(`\n${zone.toUpperCase()}`);
+        zItems.forEach(item => {
+          const opt = getActiveOption(item);
+          const priceStr = opt && getActivePrice(item) > 0 ? ` — ${formatMoney(getActivePrice(item))}` : '';
+          const optLabel = opt && opt.label ? ` [${opt.label}]` : '';
+          const czPart = item.czechTerm ? ` (${item.czechTerm})` : '';
+          lines.push(`• (${item.status}) ${item.title}${czPart}${optLabel}${priceStr}`);
+          if (opt && opt.url) {
+            lines.push(`  ${normalizeUrl(opt.url)}`);
+          }
+        });
+      });
+
+      return lines.join('\n');
+    }
+
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCsv() {
+      const headers = ['Zone', 'English Name', 'Czech Search Term', 'Status', 'Selected Option', 'Price', 'Currency', 'URL'];
+      const rows = state.items.map(item => {
+        const opt = getActiveOption(item);
+        const price = getActivePrice(item);
+        return [
+          item.zone,
+          item.title,
+          item.czechTerm || '',
+          item.status,
+          opt ? (opt.label || '') : '',
+          price > 0 ? price : '',
+          state.currency,
+          opt ? (opt.url || '') : ''
+        ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(',');
+      });
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      downloadFile(csvContent, 'operacion_dinousaur.csv', 'text/csv;charset=utf-8;');
+      showToast('CSV exported');
+    }
+
+    // --- EVENT BINDINGS ---
+
+    function bindEvents() {
+      // Currency selector
+      const currencySelect = document.getElementById('currencySelect');
+      currencySelect.value = state.currency;
+      currencySelect.addEventListener('change', (e) => {
+        state.currency = e.target.value;
+        saveState();
+        renderItems();
+        if (state.activeDetailId) renderDetailSheet();
+      });
+
+      // Search input
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      searchInput.addEventListener('input', (e) => {
+        state.filters.search = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.filters.search);
+        renderItems();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        state.filters.search = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderItems();
+      });
+
+      // Zone & Status filter pills
+      document.getElementById('zoneFilterRow').addEventListener('click', (e) => {
+        const pill = e.target.closest('[data-zone-pill]');
+        if (!pill) return;
+        state.filters.zone = pill.dataset.zonePill;
+        renderItems();
+      });
+
+      document.getElementById('statusFilterRow').addEventListener('click', (e) => {
+        const pill = e.target.closest('[data-status-pill]');
+        if (!pill) return;
+        state.filters.status = pill.dataset.statusPill;
+        renderItems();
+      });
+
+      const resetAllFilters = () => {
+        state.filters = { search: '', zone: 'All', status: 'All' };
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderItems();
+      };
+
+      document.getElementById('resetFiltersInlineBtn').addEventListener('click', resetAllFilters);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+
+      // List item interactions (copy Czech term or open detail sheet)
+      document.getElementById('itemsContainer').addEventListener('click', (e) => {
+        const copyBtn = e.target.closest('[data-copy-czech]');
+        if (copyBtn) {
+          e.stopPropagation();
+          copyTextToClipboard(copyBtn.dataset.copyCzech, 'Copied Czech search term');
+          return;
+        }
+
+        const card = e.target.closest('[data-open-detail]');
+        if (card) {
+          openDetailSheet(card.dataset.openDetail);
+        }
+      });
+
+      // Detail sheet interactions
+      const detailSheet = document.getElementById('detailSheetContent');
+
+      detailSheet.addEventListener('click', (e) => {
+        const copyBtn = e.target.closest('[data-copy-czech]');
+        if (copyBtn) {
+          copyTextToClipboard(copyBtn.dataset.copyCzech, 'Copied Czech search term');
+          return;
+        }
+
+        if (e.target.closest('#closeDetailBtn')) {
+          closeDetailSheet();
+          return;
+        }
+
+        if (e.target.closest('#toggleEditDetailBtn')) {
+          state.isEditingDetail = !state.isEditingDetail;
+          renderDetailSheet();
+          return;
+        }
+
+        if (e.target.closest('#saveEditDetailBtn')) {
+          const item = state.items.find(i => i.id === state.activeDetailId);
+          if (!item) return;
+          const titleVal = document.getElementById('editTitleInput').value.trim();
+          if (!titleVal) {
+            showToast('Product name is required');
+            return;
+          }
+          item.title = titleVal;
+          item.czechTerm = document.getElementById('editCzechInput').value.trim();
+          item.zone = document.getElementById('editZoneSelect').value;
+          item.usage = document.getElementById('editUsageInput').value.trim();
+          item.bestVersion = document.getElementById('editBestVersionInput').value.trim();
+          item.recommendations = document.getElementById('editRecommendationsInput').value.trim();
+
+          saveState();
+          state.isEditingDetail = false;
+          renderDetailSheet();
+          renderItems();
+          showToast('Changes saved');
+          return;
+        }
+
+        if (e.target.closest('#deleteDetailItemBtn')) {
+          const item = state.items.find(i => i.id === state.activeDetailId);
+          if (!item) return;
+          openConfirm(
+            'Delete this item?',
+            `"${item.title}" and all its saved options will be removed.`,
+            () => {
+              state.items = state.items.filter(i => i.id !== item.id);
+              saveState();
+              closeDetailSheet();
+              renderItems();
+              showToast('Item deleted');
+            }
+          );
+          return;
+        }
+
+        const statusBtn = e.target.closest('[data-set-detail-status]');
+        if (statusBtn) {
+          const item = state.items.find(i => i.id === state.activeDetailId);
+          if (!item) return;
+          item.status = statusBtn.dataset.setDetailStatus;
+          saveState();
+          renderDetailSheet();
+          renderItems();
+          return;
+        }
+
+        if (e.target.closest('#removeDetailPhotoBtn')) {
+          const item = state.items.find(i => i.id === state.activeDetailId);
+          if (!item) return;
+          item.photo = '';
+          saveState();
+          renderDetailSheet();
+          renderItems();
+          showToast('Photo removed');
+          return;
+        }
+
+        const starBtn = e.target.closest('[data-star-option]');
+        if (starBtn) {
+          const item = state.items.find(i => i.id === state.activeDetailId);
+          if (!item) return;
+          const optId = starBtn.dataset.starOption;
+          item.options.forEach(o => {
+            o.chosen = (o.id === optId) ? !o.chosen : false;
+          });
+          saveState();
+          renderDetailSheet();
+          renderItems();
+          return;
+        }
+
+        const removeOptBtn = e.target.closest('[data-remove-option]');
+        if (removeOptBtn) {
+          const item = state.items.find(i => i.id === state.activeDetailId);
+          if (!item) return;
+          const optId = removeOptBtn.dataset.removeOption;
+          item.options = item.options.filter(o => o.id !== optId);
+          saveState();
+          renderDetailSheet();
+          renderItems();
+          showToast('Option removed');
+          return;
+        }
+      });
+
+      detailSheet.addEventListener('change', async (e) => {
+        if (e.target && e.target.id === 'detailPhotoFileInput') {
+          const file = e.target.files[0];
+          if (!file) return;
+          const item = state.items.find(i => i.id === state.activeDetailId);
+          if (!item) return;
+
+          try {
+            const compressed = await compressImageFile(file);
+            item.photo = compressed;
+            if (saveState()) {
+              renderDetailSheet();
+              renderItems();
+              showToast('Photo saved');
+            }
+          } catch (err) {
+            showToast('Could not process image');
+          }
+        }
+      });
+
+      detailSheet.addEventListener('submit', (e) => {
+        if (e.target && e.target.id === 'detailPhotoUrlForm') {
+          e.preventDefault();
+          const item = state.items.find(i => i.id === state.activeDetailId);
+          if (!item) return;
+          const urlVal = normalizeUrl(document.getElementById('detailPhotoUrlInput').value);
+          if (!urlVal) return;
+          item.photo = urlVal;
+          saveState();
+          renderDetailSheet();
+          renderItems();
+          showToast('Photo URL applied');
+          return;
+        }
+
+        if (e.target && e.target.id === 'detailAddOptionForm') {
+          e.preventDefault();
+          const item = state.items.find(i => i.id === state.activeDetailId);
+          if (!item) return;
+          const form = e.target;
+          const label = form.elements.label.value.trim();
+          const priceRaw = form.elements.price.value.trim();
+          const url = form.elements.url.value.trim();
+
+          if (!label && !priceRaw && !url) {
+            showToast('Enter a store name, price, or URL');
+            return;
+          }
+
+          const isFirst = item.options.length === 0;
+          item.options.push({
+            id: 'opt-' + Date.now(),
+            label: label || `Option ${item.options.length + 1}`,
+            price: priceRaw !== '' ? Number(priceRaw) : null,
+            url,
+            chosen: isFirst
+          });
+
+          if (item.status === 'Pending') {
+            item.status = 'Shortlisted';
+          }
+
+          saveState();
+          renderDetailSheet();
+          renderItems();
+          showToast('Option added');
+        }
+      });
+
+      // Add Item Modal
+      const updateNewPhotoPreview = (src) => {
+        const box = document.getElementById('newPhotoPreviewBox');
+        const clearBtn = document.getElementById('clearNewPhotoBtn');
+        if (src) {
+          box.innerHTML = `<img src="${escapeHtml(src)}" alt="Preview" class="w-full h-full object-cover" />`;
+          clearBtn.classList.remove('hidden');
+        } else {
+          box.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/></svg>`;
+          clearBtn.classList.add('hidden');
+        }
+      };
+
+      const openAddModal = () => {
+        state.newItemPhotoData = '';
+        document.getElementById('addItemForm').reset();
+        updateNewPhotoPreview('');
+        if (state.filters.zone !== 'All') {
+          document.getElementById('newZone').value = state.filters.zone;
+        }
+        document.getElementById('addModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('newTitle').focus(), 80);
+      };
+
+      document.getElementById('fabAddBtn').addEventListener('click', openAddModal);
+      document.getElementById('emptyAddBtn').addEventListener('click', openAddModal);
+
+      document.getElementById('newPhotoFile').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const compressed = await compressImageFile(file);
+          state.newItemPhotoData = compressed;
+          document.getElementById('newPhotoUrl').value = '';
+          updateNewPhotoPreview(compressed);
+        } catch (err) {
+          showToast('Could not process image');
+        }
+      });
+
+      document.getElementById('newPhotoUrl').addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        state.newItemPhotoData = val ? normalizeUrl(val) : '';
+        updateNewPhotoPreview(state.newItemPhotoData);
+      });
+
+      document.getElementById('clearNewPhotoBtn').addEventListener('click', () => {
+        state.newItemPhotoData = '';
+        document.getElementById('newPhotoFile').value = '';
+        document.getElementById('newPhotoUrl').value = '';
+        updateNewPhotoPreview('');
+      });
+
+      document.getElementById('addItemForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('newTitle').value.trim();
+        if (!title) return;
+
+        const czechTerm = document.getElementById('newCzechTerm').value.trim();
+        const zone = document.getElementById('newZone').value;
+        const usage = document.getElementById('newUsage').value.trim();
+        const bestVersion = document.getElementById('newBestVersion').value.trim();
+        const recommendations = document.getElementById('newRecommendations').value.trim();
+
+        const optLabel = document.getElementById('newOptLabel').value.trim();
+        const optPriceRaw = document.getElementById('newOptPrice').value.trim();
+        const optUrl = document.getElementById('newOptUrl').value.trim();
+
+        const options = [];
+        if (optLabel || optPriceRaw || optUrl) {
+          options.push({
+            id: 'opt-' + Date.now(),
+            label: optLabel || 'Option 1',
+            price: optPriceRaw !== '' ? Number(optPriceRaw) : null,
+            url: optUrl,
+            chosen: true
+          });
+        }
+
+        const newItem = {
+          id: 'item-' + Date.now(),
+          title,
+          czechTerm,
+          zone,
+          status: options.length > 0 ? 'Shortlisted' : 'Pending',
+          photo: state.newItemPhotoData || '',
+          usage,
+          bestVersion,
+          recommendations,
+          options
+        };
+
+        state.items.unshift(newItem);
+        saveState();
+
+        document.getElementById('addModal').classList.add('hidden');
+        renderItems();
+        showToast('Item added');
+      });
+
+      // Share & Backup Modal
+      document.getElementById('openShareBtn').addEventListener('click', () => {
+        document.getElementById('shareSummaryPreview').value = buildShareSummaryText();
+        document.getElementById('shareModal').classList.remove('hidden');
+      });
+
+      document.getElementById('copySummaryBtn').addEventListener('click', () => {
+        const text = document.getElementById('shareSummaryPreview').value;
+        copyTextToClipboard(text, 'Summary copied to clipboard');
+      });
+
+      document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const payload = JSON.stringify({
+          app: 'Operacion: Dinousaur',
+          currency: state.currency,
+          exportedAt: new Date().toISOString(),
+          items: state.items
+        }, null, 2);
+        downloadFile(payload, 'operacion_dinousaur_backup.json', 'application/json');
+        showToast('JSON backup exported');
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!parsed || !Array.isArray(parsed.items)) {
+              throw new Error('Invalid backup format');
+            }
+            state.items = parsed.items;
+            if (parsed.currency) {
+              state.currency = parsed.currency;
+              document.getElementById('currencySelect').value = state.currency;
+            }
+            saveState();
+            renderItems();
+            document.getElementById('shareModal').classList.add('hidden');
+            showToast('Backup restored');
+          } catch (err) {
+            showToast('Invalid JSON backup file');
+          } finally {
+            e.target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+        openConfirm(
+          'Reset to initial catalog?',
+          'All custom items, photos, prices, and links will be replaced by the default 27 items.',
+          () => {
+            state.items = JSON.parse(JSON.stringify(INITIAL_ITEMS));
+            saveState();
+            renderItems();
+            document.getElementById('shareModal').classList.add('hidden');
+            showToast('Catalog reset');
+          }
+        );
+      });
+
+      // Close modal buttons & backdrop clicks
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById(btn.dataset.closeModal).classList.add('hidden');
+        });
+      });
+
+      document.getElementById('detailModal').addEventListener('click', (e) => {
+        if (e.target.id === 'detailModal') closeDetailSheet();
+      });
+
+      ['addModal', 'shareModal'].forEach(id => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          if (e.target.id === id) e.target.classList.add('hidden');
+        });
+      });
+
+      document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.add('hidden');
+        pendingConfirmCallback = null;
+      });
+
+      document.getElementById('confirmOkBtn').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.add('hidden');
+        if (typeof pendingConfirmCallback === 'function') {
+          pendingConfirmCallback();
+        }
+        pendingConfirmCallback = null;
+      });
+    }
+
+    // Boot
+    loadState();
+    bindEvents();
+    renderItems();
+  </script>
+</body>
+</html>
